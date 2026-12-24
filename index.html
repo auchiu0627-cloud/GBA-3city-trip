@@ -229,7 +229,7 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 .flat-grid{ margin-bottom:13px; }
 
 /* ══ 地图选择器（底部抽屉） ══ */
-.picker-mask{ position:fixed; inset:0; z-index:60; background:rgba(21,21,21,.5);
+.picker-mask{ position:fixed; inset:0; z-index:90; background:rgba(21,21,21,.5);
   display:none; align-items:flex-end; justify-content:center; }
 .picker-mask.show{ display:flex; }
 .picker{ width:100%; max-width:520px; margin:0 auto; background:#fff;
@@ -1787,7 +1787,10 @@ window.__SIGHTS = [{"name":"大三巴牌坊","address":"中国澳门耶稣会纪
   function close(){ stopTts(); mask.classList.remove('show'); }
   document.getElementById('stCancel').addEventListener('click', close);
   mask.addEventListener('click', function(e){ if (e.target === mask) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', function(e){
+    var pk = document.getElementById('pickerMask');
+    if (e.key === 'Escape' && !(pk && pk.classList.contains('show'))) close();
+  });
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.detail-btn');
     if (!b) return;
