@@ -232,6 +232,11 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 .sort-btn:disabled{ opacity:.5; cursor:default; }
 .sort-status{ font-size:13.5px; color:var(--muted); font-weight:600; }
 .sort-status.warn{ color:var(--brand-dk); }
+.gps-hint{ flex:1 0 100%; display:flex; align-items:center; gap:8px; margin:1px 0 3px;
+  padding:7px 11px; background:#fff; border:1px solid var(--line2); border-left:3px solid var(--brand);
+  font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.5; }
+.gps-hint b{ font:800 11px var(--mono); letter-spacing:1px; color:var(--brand-dk); flex:0 0 auto; }
+.gps-hint.off{ display:none; }
 .dist-badge{ margin-right:auto; align-self:center; display:inline-flex; align-items:center; gap:4px;
   font:800 13px var(--sans); padding:4px 10px; border-radius:0; white-space:nowrap;
   color:#9c3100; background:var(--brand-tint); border:1px solid var(--brand-dk); }
@@ -2021,6 +2026,16 @@ window.__SIGHTS = [{"name":"大三巴牌坊","address":"中国澳门耶稣会纪
 
     var flat = null, snapshot = null, active = false;
 
+    // GPS 引导条：明确「先点定位 → 自动按距离由近到远排序」
+    var bar = btn.parentNode, hint = null;
+    if (bar && bar.classList.contains('sort-bar')){
+      hint = document.createElement('div');
+      hint.className = 'gps-hint';
+      hint.innerHTML = '<b>GPS</b><span>先点「按距离排序」并允许定位，自动列出离你最近的'
+                     + cfg.kind + '</span>';
+      bar.appendChild(hint);
+    }
+
     function setStat(txt, warn){
       if (!stat) return;
       stat.textContent = txt || '';
@@ -2076,6 +2091,7 @@ window.__SIGHTS = [{"name":"大三巴牌坊","address":"中国澳门耶稣会纪
       });
 
       active = true;
+      if (hint) hint.classList.add('off');
       btn.classList.add('on');
       btn.textContent = '↩ 恢复原排序';
       setStat('已按直线距离排序 · ' + withCoord.length + ' 个'
@@ -2090,6 +2106,7 @@ window.__SIGHTS = [{"name":"大三巴牌坊","address":"中国澳门耶稣会纪
         if (b.parentNode) b.parentNode.removeChild(b);
       });
       active = false;
+      if (hint) hint.classList.remove('off');
       btn.classList.remove('on');
       btn.textContent = cfg.label;
       setStat('');
@@ -2117,8 +2134,8 @@ window.__SIGHTS = [{"name":"大三巴牌坊","address":"中国澳门耶稣会纪
     });
   }
 
-  makeController({ btn: 'sortSpots', stat: 'sortStatusSpots', scope: '#spotGroups', label: '📍 按距离排序' });
-  makeController({ btn: 'sortFood',  stat: 'sortStatusFood',  scope: '#foodGroups', label: '📍 按距离排序' });
+  makeController({ btn: 'sortSpots', stat: 'sortStatusSpots', scope: '#spotGroups', label: '📍 按距离排序', kind: '景点' });
+  makeController({ btn: 'sortFood',  stat: 'sortStatusFood',  scope: '#foodGroups', label: '📍 按距离排序', kind: '美食' });
 })();
 
 </script>
